@@ -1,6 +1,6 @@
 # Morph
 
-> Turn any platform into agent-ready capabilities, and any user goal into a visible, editable, verifiable workflow.
+> Software that assembles around your goal—and proves what it did.
 
 **Hackathon category:** Apps for Your Life
 
@@ -14,6 +14,38 @@ AI agents are powerful, but their behavior is often opaque and unpredictable. Mo
 The core idea is simple: use a Coding Agent where flexibility is valuable—creating capabilities, workflows, and interfaces—then turn the accepted result into a deterministic, inspectable runtime contract.
 
 This repository is the complete Hackathon V1 vertical slice. It contains the Capability Factory, Workflow and Experience generation, consumer runtime, trusted approval host, verifier, frontend SDK, external Agent Gateway, and two end-to-end demos. It intentionally does not implement another model, planner, prompt loop, or Agent memory system.
+
+## Built with Codex and GPT-5.6
+
+Morph V1 was developed with Codex during OpenAI Build Week. Codex helped turn the product thesis into typed Capability, Workflow, Experience, ExecutionContract, Permit, Verification, and Receipt boundaries; implement the TypeScript API, React product surfaces, SDKs, SQLite state machine, and Sentra bridge; and repeatedly test the trust boundary. The current suite contains 84 automated tests covering normal execution as well as unauthorized approval, replay, schema drift, stale contracts, malformed Agent output, and failed verification.
+
+The human product and engineering decisions were equally explicit:
+
+- Morph would not create a second Agent when an existing Agent could connect through a narrow protocol;
+- generation may propose structure, but generated code and model output never receive execution authority;
+- every consequential provider write requires an exact, user-visible approval snapshot;
+- a provider success response is insufficient—Morph must read the result back before issuing a verified Receipt;
+- captured traffic may describe an operation, but it is never treated as authorization to use that operation.
+
+GPT-5.6 Terra is used in the optional runtime-Agent path through the existing Sentra Agent. For the Build Week demonstration, the Bridge requests `openai/gpt-5.6-terra` and gives the model a bounded contract, safe Capability projection, and redacted observations. GPT-5.6 may return one strict semantic JSON proposal; the Bridge validates and binds that proposal to the immutable Morph contract. The model cannot approve an action, access provider credentials, mint a Permit, call an adapter, or declare success verified.
+
+The bundled Trip and GitHub Workflow demos remain deterministic and work without a model credential. That separation is intentional: GPT-5.6 supplies flexible semantic proposals where useful, while Morph turns accepted proposals into predictable, inspectable, user-controlled execution.
+
+The primary Codex task ID is supplied in the Devpost submission form together with the demo video and repository URL.
+
+## Build Week provenance
+
+Before the submission period, the project consisted of the Morph product thesis and architecture exploration, plus a separately developed Sentra Agent. The pre-existing Sentra source is not vendored in this repository.
+
+During the July 13–21 Build Week submission period, the project was meaningfully extended into the runnable Morph V1 contained here:
+
+- the TypeScript Capability compiler, Registry, Workflow compiler, Experience bundler, Runtime, trusted approval host, verification engine, and Receipt model;
+- the React developer and consumer surfaces, Runtime SDK, and Agent SDK;
+- the deterministic Seattle Trip and GitHub analysis demos;
+- the new Sentra–Morph Bridge and strict model-decision codec;
+- the automated test suite, product documentation, and judge-facing setup path.
+
+The repository was initialized after the implementation pass, so its first commit is a consolidated snapshot dated July 21. The submitted primary Codex task provides the timestamped development record and decision history for the Build Week work.
 
 ## What you can demo
 
@@ -293,6 +325,8 @@ The build-time Coding Agent adapter is a separate, reserved boundary. Its factor
 
 [integrations/sentra-morph](integrations/sentra-morph) contains a separate Python sidecar for connecting an existing Sentra deployment to the Morph Runtime Agent Gateway.
 
+The Build Week runtime-Agent demonstration uses the existing Sentra Agent with `SENTRA_MODEL=openai/gpt-5.6-terra`. The model produces only the semantic portion of a proposal; Morph-owned contract hashes, sequences, idempotency keys, approvals, Permits, provider calls, verification, and Receipts remain outside model control. No model or provider credential is committed to this repository.
+
 The Bridge:
 
 - asks Sentra for one bounded semantic decision at a time;
@@ -355,3 +389,9 @@ npm run check       # typecheck + test + build
 - [PLATFORM_FUNCTIONAL_BLUEPRINT.md](PLATFORM_FUNCTIONAL_BLUEPRINT.md) — platform module blueprint
 - [integrations/sentra-morph/README.md](integrations/sentra-morph/README.md) — optional Sentra bridge
 
+## Submission materials
+
+- [submission/DEVPOST_SUBMISSION.md](submission/DEVPOST_SUBMISSION.md) — field-ready Devpost copy
+- [submission/DEMO_SCRIPT.md](submission/DEMO_SCRIPT.md) — narrated three-minute demo script and shot list
+- [submission/JUDGE_GUIDE.md](submission/JUDGE_GUIDE.md) — shortest reproducible judge walkthrough
+- [submission/SUBMISSION_CHECKLIST.md](submission/SUBMISSION_CHECKLIST.md) — final eligibility, security, and link checklist
