@@ -395,3 +395,7 @@ npm run check       # typecheck + test + build
 - [submission/DEMO_SCRIPT.md](submission/DEMO_SCRIPT.md) — narrated three-minute demo script and shot list
 - [submission/JUDGE_GUIDE.md](submission/JUDGE_GUIDE.md) — shortest reproducible judge walkthrough
 - [submission/SUBMISSION_CHECKLIST.md](submission/SUBMISSION_CHECKLIST.md) — final eligibility, security, and link checklist
+
+## License
+
+Morph is released under the [MIT License](LICENSE).
